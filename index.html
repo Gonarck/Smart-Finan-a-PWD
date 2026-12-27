@@ -2,213 +2,84 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#6C5CE7">
 
-    <title>QZ SmartStore Finanças</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="theme-color"
+        content="#6C5CE7"
+    >
+
+    <title>QZ Finanças</title>
 
     <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-                         "Segoe UI", sans-serif;
-            background: #f5f5fa;
-            color: #20202a;
-            padding-bottom: 90px;
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "SF Pro Display",
+                "SF Pro Text",
+                "Segoe UI",
+                sans-serif;
+
+            background: #F5F5FA;
+            color: #20202A;
+
+            min-height: 100vh;
+
+            padding-bottom:
+                calc(90px + env(safe-area-inset-bottom));
         }
 
-        .app {
-            max-width: 600px;
-            margin: auto;
-        }
-
-        .header {
-            padding: 55px 20px 20px;
-            background: linear-gradient(135deg, #6c5ce7, #8e7cf7);
-            color: white;
-            border-radius: 0 0 30px 30px;
-        }
-
-        .header small {
-            opacity: .85;
-        }
-
-        .header h1 {
-            margin-top: 5px;
-            font-size: 26px;
-        }
-
-        .balance-card {
-            margin-top: 20px;
-            background: rgba(255,255,255,.16);
-            padding: 20px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-        }
-
-        .balance-card span {
-            font-size: 13px;
-            opacity: .85;
-        }
-
-        .balance {
-            font-size: 34px;
-            font-weight: 700;
-            margin-top: 5px;
-        }
-
-        .summary {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            padding: 20px;
-        }
-
-        .summary-card {
-            background: white;
-            padding: 16px;
-            border-radius: 18px;
-            box-shadow: 0 4px 15px rgba(0,0,0,.05);
-        }
-
-        .summary-card small {
-            color: #777;
-        }
-
-        .summary-card strong {
-            display: block;
-            margin-top: 7px;
-            font-size: 18px;
-        }
-
-        .income {
-            color: #20b26b;
-        }
-
-        .expense {
-            color: #ef476f;
-        }
-
-        .content {
-            padding: 0 20px;
-        }
-
-        .quick-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 25px;
+        button,
+        input,
+        select {
+            font: inherit;
         }
 
         button {
             border: none;
             cursor: pointer;
-            font: inherit;
         }
 
-        .action {
-            padding: 16px;
-            border-radius: 18px;
-            font-weight: 600;
-            font-size: 15px;
+        .app {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        .action.expense-btn {
-            background: #ffe8ee;
-            color: #df315c;
-        }
 
-        .action.income-btn {
-            background: #e3f9ef;
-            color: #15945a;
-        }
-
-        .section-title {
-            font-size: 19px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .assistant {
-            background: linear-gradient(135deg, #fff0c9, #fff8e8);
-            padding: 18px;
-            border-radius: 20px;
-            margin-bottom: 25px;
-        }
-
-        .assistant strong {
-            display: block;
-            margin-bottom: 7px;
-        }
-
-        .transaction {
-            display: flex;
-            align-items: center;
-            background: white;
-            padding: 14px;
-            margin-bottom: 10px;
-            border-radius: 16px;
-        }
-
-        .transaction-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-            background: #f0edff;
-        }
-
-        .transaction-info {
-            flex: 1;
-        }
-
-        .transaction-info small {
-            color: #888;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 75px;
-            background: rgba(255,255,255,.95);
-            border-top: 1px solid #eee;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            z-index: 10;
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        .nav-button {
-            background: none;
-            color: #888;
-            font-size: 11px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-
-        .nav-button.active {
-            color: #6c5ce7;
-            font-weight: 700;
-        }
-
-        .nav-icon {
-            font-size: 22px;
-        }
+        /* =========================
+           PÁGINAS
+        ========================= */
 
         .page {
             display: none;
@@ -218,206 +89,1332 @@
             display: block;
         }
 
+
+        /* =========================
+           CABEÇALHO HOME
+        ========================= */
+
+        .home-header {
+            color: white;
+
+            padding:
+                calc(52px + env(safe-area-inset-top))
+                20px
+                24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6C5CE7,
+                    #8B7CF6
+                );
+
+            border-radius:
+                0
+                0
+                30px
+                30px;
+        }
+
+        .date-text {
+            font-size: 13px;
+            opacity: .85;
+        }
+
+        .home-header h1 {
+            margin-top: 5px;
+
+            font-size: 27px;
+            font-weight: 750;
+        }
+
+
+        /* =========================
+           CARD DE SALDO
+        ========================= */
+
+        .balance-card {
+            margin-top: 22px;
+
+            padding: 20px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255, 255, 255, .16);
+
+            border:
+                1px solid
+                rgba(255,255,255,.15);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .balance-label {
+            font-size: 13px;
+            opacity: .85;
+        }
+
+        .balance-value {
+            margin-top: 5px;
+
+            font-size: 36px;
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+
+        /* =========================
+           RESUMO
+        ========================= */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+
+            padding: 20px;
+        }
+
+        .summary-card {
+            background: white;
+
+            padding: 17px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 18px
+                rgba(0,0,0,.05);
+        }
+
+        .summary-label {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .summary-value {
+            display: block;
+
+            margin-top: 7px;
+
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .income {
+            color: #16A765;
+        }
+
+        .expense {
+            color: #E94367;
+        }
+
+
+        /* =========================
+           CONTEÚDO
+        ========================= */
+
+        .content {
+            padding: 0 20px;
+        }
+
+
+        /* =========================
+           AÇÕES RÁPIDAS
+        ========================= */
+
+        .quick-actions {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 24px;
+        }
+
+        .action-button {
+            padding: 17px 12px;
+
+            border-radius: 18px;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .expense-button {
+            color: #D92E55;
+            background: #FFE8EE;
+        }
+
+        .income-button {
+            color: #128D56;
+            background: #E2F8EC;
+        }
+
+        .action-button:active {
+            transform: scale(.97);
+        }
+
+
+        /* =========================
+           ASSISTENTE
+        ========================= */
+
+        .assistant {
+            padding: 18px;
+
+            margin-bottom: 25px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #FFF0C9,
+                    #FFF8E8
+                );
+        }
+
+        .assistant-title {
+            font-weight: 750;
+
+            margin-bottom: 7px;
+        }
+
+        .assistant-text {
+            color: #665D49;
+
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+
+        /* =========================
+           TÍTULOS
+        ========================= */
+
+        .section-title {
+            margin-bottom: 12px;
+
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+
+        /* =========================
+           LANÇAMENTOS
+        ========================= */
+
+        .transaction {
+            display: flex;
+
+            align-items: center;
+
+            background: white;
+
+            padding: 14px;
+
+            margin-bottom: 10px;
+
+            border-radius: 17px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.035);
+        }
+
+        .transaction-icon {
+            width: 44px;
+            height: 44px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-right: 12px;
+
+            border-radius: 14px;
+
+            background: #F0EDFF;
+
+            font-size: 20px;
+        }
+
+        .transaction-info {
+            flex: 1;
+
+            min-width: 0;
+        }
+
+        .transaction-title {
+            font-weight: 700;
+
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .transaction-category {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #888;
+
+            font-size: 12px;
+        }
+
+        .transaction-value {
+            margin-left: 8px;
+
+            font-size: 14px;
+            font-weight: 750;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           CABEÇALHO DAS OUTRAS PÁGINAS
+        ========================= */
+
         .page-header {
-            padding: 55px 20px 20px;
+            padding:
+                calc(52px + env(safe-area-inset-top))
+                20px
+                20px;
         }
 
         .page-header h2 {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            margin-top: 5px;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           FORMULÁRIO
+        ========================= */
+
+        .form-card {
+            margin: 0 20px 20px;
+
+            padding: 20px;
+
+            background: white;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 5px 18px
+                rgba(0,0,0,.05);
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            color: #555;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+
+            padding: 14px;
+
+            border:
+                1px solid
+                #E5E5EC;
+
+            border-radius: 14px;
+
+            background: #FAFAFC;
+
+            color: #222;
+
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #6C5CE7;
+
+            background: white;
+        }
+
+
+        /* =========================
+           SELETOR ENTRADA / SAÍDA
+        ========================= */
+
+        .type-selector {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+        }
+
+        .type-button {
+            padding: 14px;
+
+            border-radius: 14px;
+
+            background: #F3F3F7;
+
+            color: #777;
+
+            font-weight: 700;
+        }
+
+        .type-button.selected-expense {
+            background: #FFE8EE;
+            color: #D92E55;
+        }
+
+        .type-button.selected-income {
+            background: #E2F8EC;
+            color: #128D56;
+        }
+
+
+        /* =========================
+           BOTÃO SALVAR
+        ========================= */
+
+        .save-button {
+            width: 100%;
+
+            padding: 16px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6C5CE7,
+                    #8B7CF6
+                );
+
+            color: white;
+
+            font-weight: 750;
+
+            box-shadow:
+                0 8px 20px
+                rgba(108,92,231,.25);
+        }
+
+        .save-button:active {
+            transform: scale(.98);
+        }
+
+
+        /* =========================
+           FILTRO EXTRATO
+        ========================= */
+
+        .filter-container {
+            display: flex;
+
+            gap: 8px;
+
+            overflow-x: auto;
+
+            padding:
+                0
+                20px
+                15px;
+        }
+
+        .filter-button {
+            flex-shrink: 0;
+
+            padding: 9px 14px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        .filter-button.active {
+            background: #6C5CE7;
+            color: white;
+        }
+
+
+        /* =========================
+           GRÁFICOS / ANÁLISES
+        ========================= */
+
+        .analysis-card {
+            margin: 0 20px 15px;
+
+            padding: 20px;
+
+            background: white;
+
+            border-radius: 20px;
+        }
+
+        .analysis-card h3 {
+            font-size: 17px;
+        }
+
+        .analysis-number {
+            margin-top: 10px;
+
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .progress {
+            width: 100%;
+            height: 9px;
+
+            margin-top: 13px;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+
+            background: #EEEEF3;
+        }
+
+        .progress-bar {
+            height: 100%;
+
+            width: 70%;
+
+            border-radius: 10px;
+
+            background: #6C5CE7;
+        }
+
+
+        /* =========================
+           PLANEJAMENTO
+        ========================= */
+
+        .planning-card {
+            margin: 0 20px 15px;
+
+            padding: 20px;
+
+            background: white;
+
+            border-radius: 20px;
+        }
+
+        .planning-icon {
             font-size: 28px;
         }
 
-        .placeholder {
-            margin: 20px;
-            padding: 30px 20px;
-            background: white;
-            border-radius: 20px;
-            text-align: center;
+        .planning-card h3 {
+            margin-top: 10px;
+
+            font-size: 17px;
+        }
+
+        .planning-card p {
+            margin-top: 5px;
+
             color: #777;
+
+            font-size: 13px;
         }
 
-        .add-button {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: #6c5ce7;
-            color: white;
-            font-size: 30px;
-            position: absolute;
-            top: -28px;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 8px 20px rgba(108,92,231,.35);
+
+        /* =========================
+           ESTADO VAZIO
+        ========================= */
+
+        .empty {
+            padding: 40px 20px;
+
+            text-align: center;
+
+            color: #888;
         }
 
-        .add-container {
-            position: relative;
+        .empty-icon {
+            font-size: 40px;
+
+            margin-bottom: 10px;
         }
 
-        @media (min-width: 601px) {
-            .bottom-nav {
-                max-width: 600px;
-                left: 50%;
-                transform: translateX(-50%);
-                border-radius: 20px 20px 0 0;
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 100;
+
+            display: none;
+
+            align-items: flex-end;
+
+            background:
+                rgba(0,0,0,.45);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+
+            max-width: 600px;
+
+            margin: 0 auto;
+
+            padding:
+                22px
+                20px
+                calc(25px + env(safe-area-inset-bottom));
+
+            background: #F7F7FA;
+
+            border-radius:
+                28px
+                28px
+                0
+                0;
+
+            animation:
+                slideUp .25s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
             }
         }
+
+        .modal-header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+        }
+
+        .close-button {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: #E8E8ED;
+
+            color: #555;
+
+            font-size: 20px;
+        }
+
+
+        /* =========================
+           NAVEGAÇÃO INFERIOR
+        ========================= */
+
+        .bottom-nav {
+            position: fixed;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            z-index: 50;
+
+            height:
+                calc(70px + env(safe-area-inset-bottom));
+
+            padding-bottom:
+                env(safe-area-inset-bottom);
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            background:
+                rgba(255,255,255,.96);
+
+            border-top:
+                1px solid
+                #E9E9EE;
+
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-button {
+            position: relative;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 3px;
+
+            background: transparent;
+
+            color: #92929B;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+        .nav-button.active {
+            color: #6C5CE7;
+        }
+
+        .nav-icon {
+            font-size: 21px;
+        }
+
+        .nav-add {
+            width: 50px;
+            height: 50px;
+
+            margin-top: -18px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6C5CE7,
+                    #8B7CF6
+                );
+
+            color: white;
+
+            font-size: 25px;
+
+            box-shadow:
+                0 7px 18px
+                rgba(108,92,231,.35);
+        }
+
+        .nav-add-label {
+            margin-top: 1px;
+
+            color: #6C5CE7;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           RESPONSIVO
+        ========================= */
+
+        @media (min-width: 601px) {
+
+            .bottom-nav {
+                max-width: 600px;
+
+                left: 50%;
+
+                transform:
+                    translateX(-50%);
+
+                border-radius:
+                    20px
+                    20px
+                    0
+                    0;
+            }
+        }
+
     </style>
 </head>
+
 
 <body>
 
 <div class="app">
 
-    <!-- INÍCIO -->
-    <section id="home" class="page active">
 
-        <div class="header">
-            <small>Domingo, 27 de dezembro</small>
-            <h1>Olá, Pedro 👋</h1>
+    <!-- =========================================
+         INÍCIO
+    ========================================== -->
+
+    <section
+        id="home"
+        class="page active"
+    >
+
+        <header class="home-header">
+
+            <div
+                id="currentDate"
+                class="date-text"
+            >
+                Hoje
+            </div>
+
+            <h1>
+                Olá, Pedro 👋
+            </h1>
 
             <div class="balance-card">
-                <span>Saldo disponível</span>
-                <div class="balance">R$ 2.450,00</div>
+
+                <div class="balance-label">
+                    Saldo disponível
+                </div>
+
+                <div
+                    id="balanceValue"
+                    class="balance-value"
+                >
+                    R$ 0,00
+                </div>
+
             </div>
-        </div>
+
+        </header>
+
 
         <div class="summary">
-            <div class="summary-card">
-                <small>Entradas</small>
-                <strong class="income">R$ 4.000,00</strong>
-            </div>
 
             <div class="summary-card">
-                <small>Gastos</small>
-                <strong class="expense">R$ 1.550,00</strong>
+
+                <span class="summary-label">
+                    Entradas
+                </span>
+
+                <strong
+                    id="incomeValue"
+                    class="summary-value income"
+                >
+                    R$ 0,00
+                </strong>
+
             </div>
+
+
+            <div class="summary-card">
+
+                <span class="summary-label">
+                    Gastos
+                </span>
+
+                <strong
+                    id="expenseValue"
+                    class="summary-value expense"
+                >
+                    R$ 0,00
+                </strong>
+
+            </div>
+
         </div>
+
 
         <div class="content">
 
+
             <div class="quick-actions">
-               <button class="action expense-btn" onclick="openExpenseForm()">
+
+                <button
+                    class="action-button expense-button"
+                    onclick="openTransactionModal('expense')"
+                >
                     − Registrar gasto
                 </button>
 
-                <button class="action income-btn">
+
+                <button
+                    class="action-button income-button"
+                    onclick="openTransactionModal('income')"
+                >
                     + Registrar entrada
                 </button>
+
             </div>
 
+
             <div class="assistant">
-                <strong>💡 Assistente financeiro</strong>
-                Você já gastou 70% do seu orçamento de lazer este mês.
+
+                <div class="assistant-title">
+                    💡 Assistente financeiro
+                </div>
+
+                <div
+                    id="assistantText"
+                    class="assistant-text"
+                >
+                    Registre seus primeiros lançamentos para começar a acompanhar suas finanças.
+                </div>
+
             </div>
+
 
             <div class="section-title">
                 Últimos lançamentos
             </div>
 
-            <div class="transaction">
-                <div class="transaction-icon">🍔</div>
 
-                <div class="transaction-info">
-                    <strong>Almoço</strong>
-                    <small>Alimentação · Hoje</small>
+            <div id="recentTransactions">
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        💰
+                    </div>
+
+                    Nenhum lançamento ainda.
+
                 </div>
 
-                <strong class="expense">− R$ 25,90</strong>
-            </div>
-
-            <div class="transaction">
-                <div class="transaction-icon">⛽</div>
-
-                <div class="transaction-info">
-                    <strong>Combustível</strong>
-                    <small>Transporte · Hoje</small>
-                </div>
-
-                <strong class="expense">− R$ 80,00</strong>
-            </div>
-
-            <div class="transaction">
-                <div class="transaction-icon">💰</div>
-
-                <div class="transaction-info">
-                    <strong>Pagamento</strong>
-                    <small>Entrada · Ontem</small>
-                </div>
-
-                <strong class="income">+ R$ 500,00</strong>
             </div>
 
         </div>
-    </section>
-
-
-    <!-- EXTRATO -->
-    <section id="extrato" class="page">
-
-        <div class="page-header">
-            <h2>Extrato</h2>
-            <p>Veja tudo que entrou e saiu.</p>
-        </div>
-
-        <div class="placeholder">
-            📋<br><br>
-            <strong>Seus lançamentos</strong>
-            <br>
-            Aqui ficará o histórico completo das suas movimentações.
-        </div>
 
     </section>
 
 
-    <!-- ADICIONAR -->
-    <section id="adicionar" class="page">
+
+    <!-- =========================================
+         EXTRATO
+    ========================================== -->
+
+    <section
+        id="extrato"
+        class="page"
+    >
 
         <div class="page-header">
-            <h2>Novo lançamento</h2>
-            <p>Registre rapidamente uma movimentação.</p>
+
+            <h2>
+                Extrato
+            </h2>
+
+            <p>
+                Tudo que entrou e saiu.
+            </p>
+
         </div>
 
-        <div class="placeholder">
-            ➕<br><br>
-            <strong>Adicionar gasto ou entrada</strong>
-            <br>
-            O formulário rápido será colocado aqui na próxima etapa.
+
+        <div class="filter-container">
+
+            <button
+                class="filter-button active"
+                onclick="filterTransactions('all', this)"
+            >
+                Todos
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterTransactions('income', this)"
+            >
+                Entradas
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterTransactions('expense', this)"
+            >
+                Gastos
+            </button>
+
+        </div>
+
+
+        <div id="transactionList">
         </div>
 
     </section>
 
 
-    <!-- ANÁLISES -->
-    <section id="analises" class="page">
+
+    <!-- =========================================
+         ADICIONAR
+    ========================================== -->
+
+    <section
+        id="adicionar"
+        class="page"
+    >
 
         <div class="page-header">
-            <h2>Análises</h2>
-            <p>Entenda para onde seu dinheiro está indo.</p>
+
+            <h2>
+                Adicionar
+            </h2>
+
+            <p>
+                Registre uma movimentação.
+            </p>
+
         </div>
 
-        <div class="placeholder">
-            📊<br><br>
-            <strong>Seus gráficos</strong>
-            <br>
-            Aqui teremos gráficos de gastos, categorias e evolução mensal.
+
+        <div class="form-card">
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Tipo
+                </label>
+
+
+                <div class="type-selector">
+
+                    <button
+                        id="expenseTypeButton"
+                        class="type-button selected-expense"
+                        onclick="selectType('expense')"
+                    >
+                        − Gasto
+                    </button>
+
+
+                    <button
+                        id="incomeTypeButton"
+                        class="type-button"
+                        onclick="selectType('income')"
+                    >
+                        + Entrada
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Valor
+                </label>
+
+                <input
+                    id="formAmount"
+                    class="form-input"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Descrição
+                </label>
+
+                <input
+                    id="formDescription"
+                    class="form-input"
+                    type="text"
+                    placeholder="Ex.: Almoço"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Categoria
+                </label>
+
+                <select
+                    id="formCategory"
+                    class="form-select"
+                >
+
+                    <option value="Alimentação">
+                        🍔 Alimentação
+                    </option>
+
+                    <option value="Transporte">
+                        🚗 Transporte
+                    </option>
+
+                    <option value="Moradia">
+                        🏠 Moradia
+                    </option>
+
+                    <option value="Lazer">
+                        🎮 Lazer
+                    </option>
+
+                    <option value="Compras">
+                        🛍️ Compras
+                    </option>
+
+                    <option value="Saúde">
+                        ❤️ Saúde
+                    </option>
+
+                    <option value="Educação">
+                        📚 Educação
+                    </option>
+
+                    <option value="Salário">
+                        💰 Salário
+                    </option>
+
+                    <option value="Investimentos">
+                        📈 Investimentos
+                    </option>
+
+                    <option value="Outros">
+                        📦 Outros
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Data
+                </label>
+
+                <input
+                    id="formDate"
+                    class="form-input"
+                    type="date"
+                >
+
+            </div>
+
+
+            <button
+                class="save-button"
+                onclick="saveFormTransaction()"
+            >
+                Salvar lançamento
+            </button>
+
         </div>
 
     </section>
 
 
-    <!-- PLANEJAMENTO -->
-    <section id="planejamento" class="page">
+
+    <!-- =========================================
+         ANÁLISES
+    ========================================== -->
+
+    <section
+        id="analises"
+        class="page"
+    >
 
         <div class="page-header">
-            <h2>Planejamento</h2>
-            <p>Organize seus próximos passos.</p>
+
+            <h2>
+                Análises
+            </h2>
+
+            <p>
+                Entenda seus hábitos financeiros.
+            </p>
+
         </div>
 
-        <div class="placeholder">
-            🎯<br><br>
-            <strong>Metas e orçamento</strong>
-            <br>
-            Aqui ficarão suas metas, orçamento e contas futuras.
+
+        <div class="analysis-card">
+
+            <h3>
+                Total gasto
+            </h3>
+
+            <div
+                id="analysisExpense"
+                class="analysis-number expense"
+            >
+                R$ 0,00
+            </div>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Total recebido
+            </h3>
+
+            <div
+                id="analysisIncome"
+                class="analysis-number income"
+            >
+                R$ 0,00
+            </div>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Quantidade de lançamentos
+            </h3>
+
+            <div
+                id="analysisCount"
+                class="analysis-number"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Utilização dos gastos
+            </h3>
+
+            <div class="progress">
+
+                <div
+                    id="expenseProgress"
+                    class="progress-bar"
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PLANEJAMENTO
+    ========================================== -->
+
+    <section
+        id="planejamento"
+        class="page"
+    >
+
+        <div class="page-header">
+
+            <h2>
+                Planejamento
+            </h2>
+
+            <p>
+                Organize seus próximos passos.
+            </p>
+
+        </div>
+
+
+        <div class="planning-card">
+
+            <div class="planning-icon">
+                🎯
+            </div>
+
+            <h3>
+                Metas financeiras
+            </h3>
+
+            <p>
+                Em breve você poderá criar metas,
+                como viagem, veículo ou reserva.
+            </p>
+
+        </div>
+
+
+        <div class="planning-card">
+
+            <div class="planning-icon">
+                📅
+            </div>
+
+            <h3>
+                Contas futuras
+            </h3>
+
+            <p>
+                Organize pagamentos que ainda vão acontecer.
+            </p>
+
+        </div>
+
+
+        <div class="planning-card">
+
+            <div class="planning-icon">
+                💰
+            </div>
+
+            <h3>
+                Orçamento mensal
+            </h3>
+
+            <p>
+                Defina quanto pretende gastar em cada categoria.
+            </p>
+
         </div>
 
     </section>
@@ -425,103 +1422,1203 @@
 </div>
 
 
-<!-- NAVEGAÇÃO -->
+
+<!-- =========================================
+     NAVEGAÇÃO
+========================================== -->
+
 <nav class="bottom-nav">
 
-    <button class="nav-button active" onclick="showPage('home', this)">
-        <span class="nav-icon">🏠</span>
+    <button
+        class="nav-button active"
+        onclick="showPage('home', this)"
+    >
+        <span class="nav-icon">
+            🏠
+        </span>
+
         Início
     </button>
 
-    <button class="nav-button" onclick="showPage('extrato', this)">
-        <span class="nav-icon">📋</span>
+
+    <button
+        class="nav-button"
+        onclick="showPage('extrato', this)"
+    >
+        <span class="nav-icon">
+            📋
+        </span>
+
         Extrato
     </button>
 
-    <button class="nav-button add-container" onclick="showPage('adicionar', this)">
-        <span class="nav-icon">➕</span>
-        Adicionar
+
+    <button
+        class="nav-button"
+        onclick="showPage('adicionar', this)"
+    >
+
+        <span class="nav-icon nav-add">
+            +
+        </span>
+
+        <span class="nav-add-label">
+            Adicionar
+        </span>
+
     </button>
 
-    <button class="nav-button" onclick="showPage('analises', this)">
-        <span class="nav-icon">📊</span>
+
+    <button
+        class="nav-button"
+        onclick="showPage('analises', this)"
+    >
+        <span class="nav-icon">
+            📊
+        </span>
+
         Análises
     </button>
 
-    <button class="nav-button" onclick="showPage('planejamento', this)">
-        <span class="nav-icon">🎯</span>
+
+    <button
+        class="nav-button"
+        onclick="showPage('planejamento', this)"
+    >
+        <span class="nav-icon">
+            🎯
+        </span>
+
         Planejamento
     </button>
 
 </nav>
 
 
+
+<!-- =========================================
+     MODAL DE LANÇAMENTO RÁPIDO
+========================================== -->
+
+<div
+    id="transactionModal"
+    class="modal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Novo gasto
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeTransactionModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Valor
+            </label>
+
+            <input
+                id="modalAmount"
+                class="form-input"
+                type="number"
+                inputmode="decimal"
+                placeholder="0,00"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Descrição
+            </label>
+
+            <input
+                id="modalDescription"
+                class="form-input"
+                type="text"
+                placeholder="Ex.: Almoço"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Categoria
+            </label>
+
+            <select
+                id="modalCategory"
+                class="form-select"
+            >
+
+                <option value="Alimentação">
+                    🍔 Alimentação
+                </option>
+
+                <option value="Transporte">
+                    🚗 Transporte
+                </option>
+
+                <option value="Moradia">
+                    🏠 Moradia
+                </option>
+
+                <option value="Lazer">
+                    🎮 Lazer
+                </option>
+
+                <option value="Compras">
+                    🛍️ Compras
+                </option>
+
+                <option value="Saúde">
+                    ❤️ Saúde
+                </option>
+
+                <option value="Educação">
+                    📚 Educação
+                </option>
+
+                <option value="Salário">
+                    💰 Salário
+                </option>
+
+                <option value="Investimentos">
+                    📈 Investimentos
+                </option>
+
+                <option value="Outros">
+                    📦 Outros
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="save-button"
+            onclick="saveModalTransaction()"
+        >
+            Salvar lançamento
+        </button>
+
+    </div>
+
+</div>
+
+
+
 <script>
 
-function showPage(pageId, button) {
 
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
+/* =========================================
+   VARIÁVEIS
+========================================= */
 
-    document.getElementById(pageId).classList.add("active");
+let transactions =
+    JSON.parse(
+        localStorage.getItem("qz_financas_transactions")
+    ) || [];
 
-    document.querySelectorAll(".nav-button").forEach(btn => {
-        btn.classList.remove("active");
-    });
+let currentType = "expense";
 
-    button.classList.add("active");
+let currentFilter = "all";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
 
-</script>
-<script>
 
-function showPage(pageId, button) {
+/* =========================================
+   FORMATAÇÃO DE MOEDA
+========================================= */
 
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
+function formatCurrency(value) {
 
-    document.getElementById(pageId).classList.add("active");
+    return new Intl.NumberFormat(
+        "pt-BR",
+        {
+            style: "currency",
+            currency: "BRL"
+        }
+    ).format(value);
 
-    document.querySelectorAll(".nav-button").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
 }
 
 
-function openExpenseForm() {
-    const amount = prompt("Quanto você gastou?");
-    
-    if (amount === null || amount.trim() === "") {
-        return;
-    }
 
-    const description = prompt("Com o que você gastou?");
+/* =========================================
+   DATA
+========================================= */
 
-    if (description === null || description.trim() === "") {
-        return;
-    }
+function formatDate(dateString) {
 
-    alert(
-        "Gasto registrado!\n\n" +
-        "Valor: R$ " + amount + "\n" +
-        "Descrição: " + description
+    const date = new Date(
+        dateString + "T12:00:00"
     );
+
+    return new Intl.DateTimeFormat(
+        "pt-BR",
+        {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }
+    ).format(date);
+
 }
 
+
+
+function getToday() {
+
+    const date = new Date();
+
+    const year =
+        date.getFullYear();
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0");
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+
+/* =========================================
+   DATA DO CABEÇALHO
+========================================= */
+
+function updateDate() {
+
+    const date =
+        new Date();
+
+    const formatted =
+        new Intl.DateTimeFormat(
+            "pt-BR",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long"
+            }
+        ).format(date);
+
+    document.getElementById(
+        "currentDate"
+    ).textContent =
+        formatted.charAt(0).toUpperCase()
+        + formatted.slice(1);
+
+}
+
+
+
+/* =========================================
+   SALVAR DADOS
+========================================= */
+
+function saveTransactions() {
+
+    localStorage.setItem(
+        "qz_financas_transactions",
+        JSON.stringify(transactions)
+    );
+
+}
+
+
+
+/* =========================================
+   CALCULAR TOTAIS
+========================================= */
+
+function getTotals() {
+
+    let income = 0;
+    let expense = 0;
+
+    transactions.forEach(
+        transaction => {
+
+            if (
+                transaction.type === "income"
+            ) {
+
+                income +=
+                    Number(transaction.amount);
+
+            } else {
+
+                expense +=
+                    Number(transaction.amount);
+
+            }
+
+        }
+    );
+
+    return {
+        income,
+        expense,
+        balance: income - expense
+    };
+
+}
+
+
+
+/* =========================================
+   ATUALIZAR HOME
+========================================= */
+
+function updateDashboard() {
+
+    const totals =
+        getTotals();
+
+
+    document.getElementById(
+        "balanceValue"
+    ).textContent =
+        formatCurrency(
+            totals.balance
+        );
+
+
+    document.getElementById(
+        "incomeValue"
+    ).textContent =
+        formatCurrency(
+            totals.income
+        );
+
+
+    document.getElementById(
+        "expenseValue"
+    ).textContent =
+        formatCurrency(
+            totals.expense
+        );
+
+
+    updateRecentTransactions();
+
+    updateAssistant();
+
+    updateAnalysis();
+
+}
+
+
+
+/* =========================================
+   LANÇAMENTOS RECENTES
+========================================= */
+
+function updateRecentTransactions() {
+
+    const container =
+        document.getElementById(
+            "recentTransactions"
+        );
+
+    const recent =
+        transactions.slice(0, 5);
+
+
+    if (recent.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">
+                    💰
+                </div>
+                Nenhum lançamento ainda.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        recent.map(
+            transaction =>
+                transactionHTML(
+                    transaction
+                )
+        ).join("");
+
+}
+
+
+
+/* =========================================
+   HTML DO LANÇAMENTO
+========================================= */
+
+function transactionHTML(transaction) {
+
+    const isIncome =
+        transaction.type === "income";
+
+
+    const icon =
+        getCategoryIcon(
+            transaction.category
+        );
+
+
+    const sign =
+        isIncome ? "+" : "−";
+
+
+    const colorClass =
+        isIncome ? "income" : "expense";
+
+
+    return `
+        <div class="transaction">
+
+            <div class="transaction-icon">
+                ${icon}
+            </div>
+
+            <div class="transaction-info">
+
+                <div class="transaction-title">
+                    ${escapeHTML(transaction.description)}
+                </div>
+
+                <span class="transaction-category">
+                    ${escapeHTML(transaction.category)}
+                    ·
+                    ${formatDate(transaction.date)}
+                </span>
+
+            </div>
+
+            <div class="transaction-value ${colorClass}">
+                ${sign}
+                ${formatCurrency(transaction.amount)}
+            </div>
+
+        </div>
+    `;
+
+}
+
+
+
+/* =========================================
+   ÍCONES
+========================================= */
+
+function getCategoryIcon(category) {
+
+    const icons = {
+
+        "Alimentação": "🍔",
+
+        "Transporte": "🚗",
+
+        "Moradia": "🏠",
+
+        "Lazer": "🎮",
+
+        "Compras": "🛍️",
+
+        "Saúde": "❤️",
+
+        "Educação": "📚",
+
+        "Salário": "💰",
+
+        "Investimentos": "📈",
+
+        "Outros": "📦"
+
+    };
+
+    return icons[category] || "💰";
+
+}
+
+
+
+/* =========================================
+   PROTEÇÃO CONTRA HTML
+========================================= */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+
+
+/* =========================================
+   ASSISTENTE
+========================================= */
+
+function updateAssistant() {
+
+    const text =
+        document.getElementById(
+            "assistantText"
+        );
+
+
+    const totals =
+        getTotals();
+
+
+    if (transactions.length === 0) {
+
+        text.textContent =
+            "Registre seus primeiros lançamentos para começar a acompanhar suas finanças.";
+
+        return;
+
+    }
+
+
+    if (totals.income === 0) {
+
+        text.textContent =
+            "Você ainda não registrou nenhuma entrada. Adicione seu salário ou outros recebimentos.";
+
+        return;
+
+    }
+
+
+    if (totals.balance < 0) {
+
+        text.textContent =
+            "⚠️ Seus gastos estão maiores que suas entradas. Vale a pena revisar o extrato.";
+
+        return;
+
+    }
+
+
+    if (
+        totals.expense >
+        totals.income * 0.7
+    ) {
+
+        text.textContent =
+            "💡 Você já utilizou mais de 70% do dinheiro que entrou. Fique atento aos próximos gastos.";
+
+        return;
+
+    }
+
+
+    text.textContent =
+        "👍 Suas finanças estão dentro do valor recebido. Continue registrando seus gastos.";
+
+}
+
+
+
+/* =========================================
+   NAVEGAÇÃO
+========================================= */
+
+function showPage(
+    pageId,
+    button
+) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(
+            page => {
+                page.classList.remove(
+                    "active"
+                );
+            }
+        );
+
+
+    document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll(".nav-button")
+        .forEach(
+            btn => {
+                btn.classList.remove(
+                    "active"
+                );
+            }
+        );
+
+
+    button.classList.add("active");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    if (pageId === "extrato") {
+
+        renderTransactions();
+
+    }
+
+}
+
+
+
+/* =========================================
+   MODAL RÁPIDO
+========================================= */
+
+function openTransactionModal(type) {
+
+    currentType = type;
+
+
+    const modal =
+        document.getElementById(
+            "transactionModal"
+        );
+
+
+    const title =
+        document.getElementById(
+            "modalTitle"
+        );
+
+
+    title.textContent =
+        type === "expense"
+            ? "Novo gasto"
+            : "Nova entrada";
+
+
+    document.getElementById(
+        "modalAmount"
+    ).value = "";
+
+
+    document.getElementById(
+        "modalDescription"
+    ).value = "";
+
+
+    modal.classList.add("show");
+
+
+    setTimeout(
+        () => {
+
+            document
+                .getElementById(
+                    "modalAmount"
+                )
+                .focus();
+
+        },
+        200
+    );
+
+}
+
+
+
+/* =========================================
+   FECHAR MODAL
+========================================= */
+
+function closeTransactionModal() {
+
+    document
+        .getElementById(
+            "transactionModal"
+        )
+        .classList.remove("show");
+
+}
+
+
+
+/* =========================================
+   SALVAR PELO MODAL
+========================================= */
+
+function saveModalTransaction() {
+
+    const amount =
+        Number(
+            document.getElementById(
+                "modalAmount"
+            ).value
+        );
+
+
+    const description =
+        document.getElementById(
+            "modalDescription"
+        ).value.trim();
+
+
+    const category =
+        document.getElementById(
+            "modalCategory"
+        ).value;
+
+
+    if (
+        !amount ||
+        amount <= 0
+    ) {
+
+        alert(
+            "Digite um valor válido."
+        );
+
+        return;
+
+    }
+
+
+    if (!description) {
+
+        alert(
+            "Digite uma descrição."
+        );
+
+        return;
+
+    }
+
+
+    addTransaction(
+        currentType,
+        amount,
+        description,
+        category
+    );
+
+
+    closeTransactionModal();
+
+}
+
+
+
+/* =========================================
+   SELECIONAR TIPO
+========================================= */
+
+function selectType(type) {
+
+    currentType = type;
+
+
+    const expenseButton =
+        document.getElementById(
+            "expenseTypeButton"
+        );
+
+
+    const incomeButton =
+        document.getElementById(
+            "incomeTypeButton"
+        );
+
+
+    expenseButton.classList.remove(
+        "selected-expense"
+    );
+
+
+    incomeButton.classList.remove(
+        "selected-income"
+    );
+
+
+    if (type === "expense") {
+
+        expenseButton.classList.add(
+            "selected-expense"
+        );
+
+    } else {
+
+        incomeButton.classList.add(
+            "selected-income"
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   SALVAR PELO FORMULÁRIO
+========================================= */
+
+function saveFormTransaction() {
+
+    const amount =
+        Number(
+            document.getElementById(
+                "formAmount"
+            ).value
+        );
+
+
+    const description =
+        document.getElementById(
+            "formDescription"
+        ).value.trim();
+
+
+    const category =
+        document.getElementById(
+            "formCategory"
+        ).value;
+
+
+    const date =
+        document.getElementById(
+            "formDate"
+        ).value;
+
+
+    if (
+        !amount ||
+        amount <= 0
+    ) {
+
+        alert(
+            "Digite um valor válido."
+        );
+
+        return;
+
+    }
+
+
+    if (!description) {
+
+        alert(
+            "Digite uma descrição."
+        );
+
+        return;
+
+    }
+
+
+    addTransaction(
+        currentType,
+        amount,
+        description,
+        category,
+        date || getToday()
+    );
+
+
+    document.getElementById(
+        "formAmount"
+    ).value = "";
+
+
+    document.getElementById(
+        "formDescription"
+    ).value = "";
+
+
+    showPage(
+        "home",
+        document.querySelector(
+            ".nav-button"
+        )
+    );
+
+}
+
+
+
+/* =========================================
+   ADICIONAR LANÇAMENTO
+========================================= */
+
+function addTransaction(
+    type,
+    amount,
+    description,
+    category,
+    date = getToday()
+) {
+
+    const transaction = {
+
+        id:
+            Date.now(),
+
+        type:
+            type,
+
+        amount:
+            Number(amount),
+
+        description:
+            description,
+
+        category:
+            category,
+
+        date:
+            date
+
+    };
+
+
+    transactions.unshift(
+        transaction
+    );
+
+
+    saveTransactions();
+
+    updateDashboard();
+
+    renderTransactions();
+
+}
+
+
+
+/* =========================================
+   EXTRATO
+========================================= */
+
+function renderTransactions() {
+
+    const container =
+        document.getElementById(
+            "transactionList"
+        );
+
+
+    let filtered =
+        transactions;
+
+
+    if (
+        currentFilter !== "all"
+    ) {
+
+        filtered =
+            transactions.filter(
+                transaction =>
+                    transaction.type ===
+                    currentFilter
+            );
+
+    }
+
+
+    if (filtered.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📋
+                </div>
+
+                Nenhum lançamento encontrado.
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        filtered
+            .map(
+                transaction =>
+                    transactionHTML(
+                        transaction
+                    )
+            )
+            .join("");
+
+}
+
+
+
+/* =========================================
+   FILTRO
+========================================= */
+
+function filterTransactions(
+    filter,
+    button
+) {
+
+    currentFilter =
+        filter;
+
+
+    document
+        .querySelectorAll(
+            ".filter-button"
+        )
+        .forEach(
+            btn => {
+                btn.classList.remove(
+                    "active"
+                );
+            }
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    renderTransactions();
+
+}
+
+
+
+/* =========================================
+   ANÁLISES
+========================================= */
+
+function updateAnalysis() {
+
+    const totals =
+        getTotals();
+
+
+    document.getElementById(
+        "analysisExpense"
+    ).textContent =
+        formatCurrency(
+            totals.expense
+        );
+
+
+    document.getElementById(
+        "analysisIncome"
+    ).textContent =
+        formatCurrency(
+            totals.income
+        );
+
+
+    document.getElementById(
+        "analysisCount"
+    ).textContent =
+        transactions.length;
+
+
+    let percentage = 0;
+
+
+    if (totals.income > 0) {
+
+        percentage =
+            Math.min(
+                100,
+                (
+                    totals.expense /
+                    totals.income
+                ) * 100
+            );
+
+    }
+
+
+    document.getElementById(
+        "expenseProgress"
+    ).style.width =
+        percentage + "%";
+
+}
+
+
+
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
+
+function initializeApp() {
+
+    updateDate();
+
+    document.getElementById(
+        "formDate"
+    ).value =
+        getToday();
+
+    updateDashboard();
+
+    renderTransactions();
+
+}
+
+
+
+/* =========================================
+   INICIAR
+========================================= */
+
+initializeApp();
+
+
 </script>
+
 </body>
 </html>
