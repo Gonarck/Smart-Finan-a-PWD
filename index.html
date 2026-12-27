@@ -479,6 +479,49 @@ function showPage(pageId, button) {
 }
 
 </script>
+<script>
 
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".nav-button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function openExpenseForm() {
+    const amount = prompt("Quanto você gastou?");
+    
+    if (amount === null || amount.trim() === "") {
+        return;
+    }
+
+    const description = prompt("Com o que você gastou?");
+
+    if (description === null || description.trim() === "") {
+        return;
+    }
+
+    alert(
+        "Gasto registrado!\n\n" +
+        "Valor: R$ " + amount + "\n" +
+        "Descrição: " + description
+    );
+}
+
+</script>
 </body>
 </html>
