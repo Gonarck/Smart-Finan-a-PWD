@@ -2619,6 +2619,31 @@ initializeApp();
 
 
 </script>
+<script>
+async function testarGemini() {
 
+    const resposta = await fetch(
+        "https://financeiroteste.r9ngzb7dps.workers.dev/",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                mensagem: "Olá Gemini! Responda apenas: FUNCIONANDO"
+            })
+        }
+    );
+
+    const dados = await resposta.json();
+
+    console.log(dados);
+
+    alert(JSON.stringify(dados));
+}
+</script>
+<button onclick="testarGemini()">
+    🤖 TESTAR GEMINI
+</button>
 </body>
 </html>
